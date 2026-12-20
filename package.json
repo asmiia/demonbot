@@ -51,7 +51,7 @@
         "portable"
       ],
       "signAndEditExecutable": false,
-      "icon": "ui/assets/extreme-demon.png"
+      "icon": "ui/assets/icon.png"
     },
     "nsis": {
       "oneClick": false,

@@ -2,6 +2,7 @@
   "name": "demonbot",
   "version": "1.1.0",
   "description": "DemonBot — demongacha farm, trades, and desktop UI",
+  "license": "MIT",
   "keywords": [
     "demongacha",
     "demonbot",

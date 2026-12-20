@@ -106,6 +106,10 @@ demongacha.com requires trades to be roughly fair. One-sided dumps can fail or g
 
 Issues and pull requests are welcome. Keep session cookies, webhook URLs, and account data out of commits.
 
+## License
+
+MIT. See [LICENSE](LICENSE).
+
 ## Disclaimer
 
 DemonBot is an unofficial tool and is not affiliated with demongacha.com. You are responsible for how you use it. The authors are not responsible for Terms of Service violations, account restrictions, bans, or any other loss that comes from using this software.

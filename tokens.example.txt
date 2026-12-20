@@ -1,0 +1,5 @@
+# One account per line:  label|sid_value   or just sid_value
+# Get sid: browser devtools → Application → Cookies → demongacha.com
+# Each account needs its own Discord login on the site first (no bulk sign-up in CLI).
+main|PASTE_SID_HERE
+# alt1|PASTE_SID_HERE

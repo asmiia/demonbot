@@ -1,0 +1,67 @@
+{
+  "name": "demonbot",
+  "version": "1.1.0",
+  "description": "DemonBot — demongacha farm, trades, and desktop UI",
+  "keywords": [
+    "demongacha",
+    "demonbot",
+    "gacha",
+    "electron",
+    "windows"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/asmiia/demonbot.git"
+  },
+  "type": "module",
+  "main": "electron/main.cjs",
+  "bin": {
+    "dg": "./dist/main.js"
+  },
+  "scripts": {
+    "build": "tsc && node -e \"require('fs').writeFileSync('dist/package.json', JSON.stringify({type:'module'}, null, 2) + '\\n')\"",
+    "start": "node dist/main.js",
+    "watch:packs": "node dist/main.js watch",
+    "gui": "npm run build && electron .",
+    "gui:run": "powershell -NoProfile -Command \"Get-Process DemonBot,DemonGacha -ErrorAction SilentlyContinue | Stop-Process -Force; npm run build; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }; npx electron-builder --win dir; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }; Start-Process (Join-Path (Get-Location) 'release\\win-unpacked\\DemonBot.exe')\"",
+    "dist": "npm run build && electron-builder --win portable",
+    "dist:dir": "npm run build && electron-builder --win dir",
+    "package:friend": "powershell -NoProfile -Command \"if (-not (Test-Path 'release\\win-unpacked\\DemonBot.exe')) { Write-Host 'Build first: npm run dist:dir'; exit 1 }; if (Test-Path 'DemonBot-win64.zip') { Remove-Item 'DemonBot-win64.zip' -Force }; Compress-Archive -Path 'release\\win-unpacked\\*' -DestinationPath 'DemonBot-win64.zip'; Write-Host 'Created DemonBot-win64.zip'\""
+  },
+  "build": {
+    "appId": "com.demonbot.app",
+    "productName": "DemonBot",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**/*",
+      "electron/**/*",
+      "ui/**/*",
+      "package.json"
+    ],
+    "asarUnpack": [
+      "dist/**/*",
+      "package.json",
+      "electron/farm-bootstrap.cjs",
+      "electron/trade-bootstrap.cjs"
+    ],
+    "win": {
+      "target": [
+        "portable"
+      ],
+      "signAndEditExecutable": false,
+      "icon": "ui/assets/extreme-demon.png"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true
+    }
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "electron": "^33.2.0",
+    "electron-builder": "^25.1.8",
+    "typescript": "^5.6.0"
+  }
+}

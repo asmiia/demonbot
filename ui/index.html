@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' https: data:; script-src 'self'"
+    />
+    <title>DemonBot</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="titlebar" id="titlebar">
+      <div class="titlebar-brand-wrap">
+        <img class="titlebar-icon" src="assets/extreme-demon.png" alt="" />
+        <div class="titlebar-copy">
+          <span class="titlebar-brand" id="titlebarBrand">DemonBot</span>
+        </div>
+      </div>
+      <div class="titlebar-spacer"></div>
+      <div class="win-controls">
+        <button type="button" class="win-btn" id="btnWinMin" aria-label="Minimize">
+          <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 6h8" /></svg>
+        </button>
+        <button type="button" class="win-btn" id="btnWinMax" aria-label="Maximize">
+          <svg viewBox="0 0 12 12" aria-hidden="true"><rect x="2.25" y="2.25" width="7.5" height="7.5" rx="0.6" /></svg>
+        </button>
+        <button type="button" class="win-btn win-btn-close" id="btnWinClose" aria-label="Close">
+          <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.4 2.4l7.2 7.2M9.6 2.4L2.4 9.6" /></svg>
+        </button>
+      </div>
+    </header>
+
+    <div class="app-frame">
+      <nav class="nav-rail" role="tablist" aria-label="Sections">
+        <div class="nav-capsule" id="navCapsule">
+          <div class="nav-liquid" id="navLiquid" aria-hidden="true"></div>
+          <button type="button" class="nav-item active" role="tab" id="tab-farm" aria-selected="true" aria-label="Farm" title="Farm" data-tab="farm">
+            <svg class="nav-glyph" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4.5 8.2 12 4.5l7.5 3.7v8.1L12 20.1 4.5 16.3V8.2Z" />
+              <path d="M12 12.1 4.7 8.4M12 12.1l7.3-3.7M12 12.1V20" />
+            </svg>
+          </button>
+          <button type="button" class="nav-item" role="tab" id="tab-trades" aria-selected="false" aria-label="Trades" title="Trades" data-tab="trades">
+            <svg class="nav-glyph" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M7 7h11.5" />
+              <path d="M15.2 3.8 18.8 7l-3.6 3.2" />
+              <path d="M17 17H5.5" />
+              <path d="M8.8 13.8 5.2 17l3.6 3.2" />
+            </svg>
+            <span id="tradeBadge" class="nav-badge" hidden>0</span>
+          </button>
+          <button type="button" class="nav-item" role="tab" id="tab-accounts" aria-selected="false" aria-label="Accounts" title="Accounts" data-tab="accounts">
+            <svg class="nav-glyph" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="9" cy="8.2" r="2.6" />
+              <path d="M4.4 18.2c.5-2.8 2.3-4.3 4.6-4.3s4.1 1.5 4.6 4.3" />
+              <circle cx="16.4" cy="9" r="2.1" />
+              <path d="M15.2 13.9c1.9.3 3.4 1.6 3.9 4.1" />
+            </svg>
+          </button>
+          <button type="button" class="nav-item" role="tab" id="tab-activity" aria-selected="false" aria-label="Collection" title="Collection" data-tab="activity">
+            <svg class="nav-glyph" viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="4.2" y="6.4" width="10.2" height="13.2" rx="1.6" />
+              <path d="M9.2 4.8h8.8A1.6 1.6 0 0 1 19.6 6.4v11.4" />
+            </svg>
+          </button>
+          <button type="button" class="nav-item" role="tab" id="tab-settings" aria-selected="false" aria-label="Settings" title="Settings" data-tab="settings">
+            <svg class="nav-glyph" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="2.7" />
+              <path d="M12 3.6v2.1M12 18.3v2.1M3.6 12h2.1M18.3 12h2.1M6.1 6.1l1.5 1.5M16.4 16.4l1.5 1.5M17.9 6.1l-1.5 1.5M7.6 16.4l-1.5 1.5" />
+            </svg>
+          </button>
+        </div>
+      </nav>
+
+      <div class="app-column">
+    <main class="app-main">
+    <div class="shell">
+      <section class="tab-panel tab-panel-farm active" id="panel-farm" role="tabpanel" aria-labelledby="tab-farm">
+        <h1 class="page-title">Pack farm</h1>
+        <div class="hero-card">
+          <div class="hero-actions">
+            <button type="button" id="btnFarmStart" class="btn primary">
+              <svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M8 5.2v13.6L19.2 12 8 5.2Z" />
+              </svg>
+              Start farm
+            </button>
+            <button type="button" id="btnFarmStop" class="btn danger" disabled>Stop</button>
+            <button type="button" id="btnOpenPacks" class="btn secondary">Open packs now</button>
+            <label class="field-inline">
+              <span>Poll</span>
+              <input id="pollSec" type="number" min="20" value="20" class="input-narrow" />
+              <span class="muted">sec</span>
+            </label>
+            <span class="farm-status" id="farmStatusPill">Idle</span>
+          </div>
+        </div>
+        <div class="farm-stats" id="farmStats"></div>
+        <div class="farm-grid">
+          <section class="panel-card farm-panel">
+            <h2 class="subhead">Roster</h2>
+            <ul id="farmRoster" class="farm-roster"></ul>
+          </section>
+          <section class="panel-card farm-panel">
+            <h2 class="subhead">Recent pulls</h2>
+            <div id="farmRecent" class="farm-recent"></div>
+          </section>
+        </div>
+      </section>
+
+      <section class="tab-panel" id="panel-trades" role="tabpanel" aria-labelledby="tab-trades" hidden>
+        <h1 class="page-title">Trades</h1>
+        <section class="panel-card trade-roster-card">
+          <h2 class="subhead tight">Roster</h2>
+          <div class="action-row">
+            <button type="button" id="btnConsolidate" class="btn primary">Consolidate to main</button>
+            <button type="button" id="btnLadder" class="btn">Ladder mythics</button>
+            <button type="button" id="btnSweep" class="btn">Epic to junk</button>
+            <button type="button" id="btnScan" class="btn">Scan combined</button>
+            <button type="button" id="btnAccept" class="btn">Accept trades</button>
+            <button type="button" id="btnFriends" class="btn ghost">Link friends</button>
+            <button type="button" id="btnClan" class="btn ghost">Join clan</button>
+          </div>
+          <div class="trade-form">
+            <label class="toggle"><input id="optSingles" type="checkbox" checked /><span class="toggle-ui" aria-hidden="true"></span><span>Singles</span></label>
+            <label class="toggle"><input id="optBundle" type="checkbox" checked /><span class="toggle-ui" aria-hidden="true"></span><span>Bundle per trade</span></label>
+            <label class="toggle"><input id="optDryRun" type="checkbox" /><span class="toggle-ui" aria-hidden="true"></span><span>Dry run</span></label>
+            <label class="field-inline compact">
+              <span>Min tier</span>
+              <select id="minTier" aria-label="Minimum tier">
+                <option>Epic</option>
+                <option selected>Legendary</option>
+                <option>Mythic</option>
+                <option>Apex</option>
+              </select>
+            </label>
+            <label class="field-inline compact">
+              <span>Farm</span>
+              <select id="farmFilter" aria-label="Farm only">
+                <option value="">All</option>
+              </select>
+            </label>
+            <label class="field-inline compact">
+              <span>Max trades</span>
+              <input id="maxTrades" type="number" min="1" value="8" class="input-narrow" />
+            </label>
+          </div>
+        </section>
+        <section class="panel-card trade-bot-card">
+          <div class="trade-bot-head">
+            <div>
+              <h2 class="subhead tight">Outside trades</h2>
+              <p class="trade-bot-copy">Hunts missing cards from other players, accepts fair incoming upgrades, and pays with spare dupes.</p>
+            </div>
+            <span class="farm-status" id="tradeBotStatusPill">Idle</span>
+          </div>
+          <div class="hero-actions">
+            <button type="button" id="btnTradeBotStart" class="btn primary">Start bot</button>
+            <button type="button" id="btnTradeBotStop" class="btn danger" disabled>Stop</button>
+            <label class="toggle"><input id="optTradeBotDry" type="checkbox" /><span class="toggle-ui" aria-hidden="true"></span><span>Dry run</span></label>
+          </div>
+        </section>
+        <section class="panel-card trade-inbox">
+          <div class="trade-inbox-head">
+            <h2 class="subhead tight">Your trades</h2>
+            <div class="trade-inbox-actions">
+              <select id="tradeAccountFilter" aria-label="Trade account filter">
+                <option value="">All accounts</option>
+              </select>
+              <button type="button" id="btnTradesRefresh" class="btn secondary">Refresh</button>
+            </div>
+          </div>
+          <div class="collection-views" role="tablist" aria-label="Trade lists">
+            <button type="button" class="view-btn active" id="btnTradesPending" data-trade-view="pending">Pending</button>
+            <button type="button" class="view-btn" id="btnTradesHistory" data-trade-view="history">History</button>
+          </div>
+          <div class="collection-views trade-scope" role="tablist" aria-label="Trade source">
+            <button type="button" class="view-btn active" id="btnTradesAll" data-trade-scope="all">All</button>
+            <button type="button" class="view-btn" id="btnTradesOutside" data-trade-scope="outside">Outside</button>
+            <button type="button" class="view-btn" id="btnTradesRoster" data-trade-scope="roster">Roster</button>
+          </div>
+          <div id="tradeList" class="trade-list"></div>
+        </section>
+      </section>
+
+      <section class="tab-panel" id="panel-accounts" role="tabpanel" aria-labelledby="tab-accounts" hidden>
+        <h1 class="page-title">Accounts</h1>
+        <div class="panel-card">
+          <label class="field-label" for="mainSelect">Main account</label>
+          <div class="row gap">
+            <select id="mainSelect" class="grow" aria-label="Main account"></select>
+            <button type="button" id="btnSetMain" class="btn secondary">Set main</button>
+          </div>
+          <ul id="accountList" class="account-list"></ul>
+          <div class="row gap wrap">
+            <button type="button" id="btnCheckSessions" class="btn secondary">Check sessions</button>
+            <button type="button" id="btnImport" class="btn secondary">Import tokens.txt</button>
+            <button type="button" id="btnOpenConfig" class="btn ghost">Open config folder</button>
+          </div>
+        </div>
+        <div class="panel-card">
+          <h2 class="subhead">Add account</h2>
+          <label class="field-label" for="sidLabel">Label</label>
+          <input id="sidLabel" type="text" placeholder="farm7" autocomplete="off" />
+          <label class="field-label" for="sidValue">sid cookie</label>
+          <input id="sidValue" type="text" placeholder="paste sid value or sid=…" autocomplete="off" spellcheck="false" />
+          <button type="button" id="btnAddSid" class="btn primary">Add account</button>
+        </div>
+      </section>
+
+      <section class="tab-panel" id="panel-settings" role="tabpanel" aria-labelledby="tab-settings" hidden>
+        <h1 class="page-title">Settings</h1>
+        <div class="settings-list">
+          <div class="settings-row">
+            <div class="settings-copy">
+              <strong>Accent color</strong>
+              <span>Buttons, toggles, and highlights</span>
+            </div>
+            <div class="settings-control-row">
+              <input id="brandAccent" type="text" placeholder="#fbbf24" />
+              <button type="button" id="btnSaveBranding" class="btn secondary">Save</button>
+            </div>
+          </div>
+          <div class="settings-row">
+            <div class="settings-copy">
+              <strong>Default poll interval</strong>
+              <span>Seconds between pack checks</span>
+            </div>
+            <div class="settings-control-row">
+              <input id="defaultPollSec" type="number" min="20" value="20" class="input-narrow" />
+              <span class="muted">sec</span>
+            </div>
+          </div>
+          <label class="settings-row toggle">
+            <div class="settings-copy">
+              <strong>Pull sounds</strong>
+              <span>Play a sound for Legendary, Mythic, and Apex pulls</span>
+            </div>
+            <input id="optPullSounds" type="checkbox" checked />
+            <span class="toggle-ui" aria-hidden="true"></span>
+          </label>
+          <label class="settings-row toggle">
+            <div class="settings-copy">
+              <strong>Desktop alerts</strong>
+              <span>Notify on rare pulls and new pending trades</span>
+            </div>
+            <input id="optDesktopAlerts" type="checkbox" checked />
+            <span class="toggle-ui" aria-hidden="true"></span>
+          </label>
+          <label class="settings-row toggle">
+            <div class="settings-copy">
+              <strong>Auto-update</strong>
+              <span>Check GitHub for a newer DemonBot release on launch</span>
+            </div>
+            <input id="optAutoUpdate" type="checkbox" checked />
+            <span class="toggle-ui" aria-hidden="true"></span>
+          </label>
+          <div class="settings-row">
+            <div class="settings-copy">
+              <strong>App updates</strong>
+              <span id="updateStatus">Version 1.1.0</span>
+            </div>
+            <div class="settings-control-row">
+              <button type="button" id="btnCheckUpdate" class="btn secondary">Check now</button>
+              <button type="button" id="btnInstallUpdate" class="btn primary" hidden>Install</button>
+            </div>
+          </div>
+          <label class="settings-row toggle">
+            <div class="settings-copy">
+              <strong>Show missing cards</strong>
+              <span>List levels the roster does not own yet</span>
+            </div>
+            <input id="optShowMissing" type="checkbox" />
+            <span class="toggle-ui" aria-hidden="true"></span>
+          </label>
+          <div class="settings-row">
+            <div class="settings-copy">
+              <strong>Missing cards from</strong>
+              <span>Whole roster or the main account</span>
+            </div>
+            <select id="missingScope" aria-label="Missing cards scope">
+              <option value="roster" selected>Whole roster</option>
+              <option value="main">Main account</option>
+            </select>
+          </div>
+          <div class="settings-row">
+            <div class="settings-copy">
+              <strong>Cards per page</strong>
+              <span>How many cards the collection grid shows</span>
+            </div>
+            <select id="collectionPageSize" aria-label="Cards per page">
+              <option value="12">12</option>
+              <option value="24" selected>24</option>
+              <option value="36">36</option>
+              <option value="48">48</option>
+            </select>
+          </div>
+          <label class="settings-row toggle">
+            <div class="settings-copy">
+              <strong>Scan when opening Collection</strong>
+              <span>Run a full rescan instead of loading the cache</span>
+            </div>
+            <input id="optScanOnOpen" type="checkbox" />
+            <span class="toggle-ui" aria-hidden="true"></span>
+          </label>
+          <label class="settings-row toggle">
+            <div class="settings-copy">
+              <strong>Start with Activity collapsed</strong>
+              <span>Hide the Activity bar when the app opens</span>
+            </div>
+            <input id="optCollapseActivity" type="checkbox" />
+            <span class="toggle-ui" aria-hidden="true"></span>
+          </label>
+          <div class="settings-row">
+            <div class="settings-copy">
+              <strong>Discord webhook</strong>
+              <span>Pack opens and farm alerts</span>
+            </div>
+            <input
+              id="discordWebhook"
+              type="url"
+              placeholder="https://discord.com/api/webhooks/…"
+              autocomplete="off"
+              spellcheck="false"
+            />
+          </div>
+          <label class="settings-row toggle">
+            <div class="settings-copy">
+              <strong>Join farm clan</strong>
+              <span>Join the clan tag below when adding accounts</span>
+            </div>
+            <input id="optJoinClan" type="checkbox" />
+            <span class="toggle-ui" aria-hidden="true"></span>
+          </label>
+          <div class="settings-row">
+            <div class="settings-copy">
+              <strong>Clan tag</strong>
+              <span>Optional. Used by Join clan and auto-join</span>
+            </div>
+            <input id="clanTag" type="text" placeholder="optional" />
+          </div>
+          <div class="settings-row">
+            <div class="settings-copy">
+              <strong>Default min trade tier</strong>
+              <span>Starting tier for consolidate and trades</span>
+            </div>
+            <select id="defaultMinTier" aria-label="Default minimum trade tier">
+              <option>Epic</option>
+              <option selected>Legendary</option>
+              <option>Mythic</option>
+              <option>Apex</option>
+            </select>
+          </div>
+          <div class="settings-row">
+            <div class="settings-copy">
+              <strong>Save settings</strong>
+              <span>Keep collection, farm, and notification changes</span>
+            </div>
+            <button type="button" id="btnSaveSettings" class="btn primary">Save settings</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="tab-panel tab-panel-split" id="panel-activity" role="tabpanel" aria-labelledby="tab-activity" hidden>
+        <div class="panel-head">
+          <h1 class="page-title tight">Your collection</h1>
+          <div class="panel-head-actions">
+            <span class="muted" id="inventoryHint"></span>
+            <button type="button" id="btnScanActivity" class="btn primary">Scan all accounts</button>
+          </div>
+        </div>
+        <div class="collection-toolbar">
+          <input id="collectionSearch" type="search" placeholder="Search name or rank" autocomplete="off" />
+          <select id="collectionAccount" aria-label="Filter by account">
+            <option value="">All accounts</option>
+          </select>
+          <label class="toggle">
+            <input id="optCollectionHolo" type="checkbox" />
+            <span class="toggle-ui" aria-hidden="true"></span>
+            <span>Holo only</span>
+          </label>
+        </div>
+        <div id="inventory" class="scroll-area inventory inventory-full inventory-collection"></div>
+      </section>
+    </div>
+    </main>
+
+    <footer class="console-dock" id="consoleDock">
+      <div class="console-resize" id="consoleResize" aria-hidden="true"></div>
+      <div class="console-head">
+        <span class="console-title">Activity</span>
+        <span class="muted console-status" id="consoleStatus">idle</span>
+        <div class="console-actions">
+          <button type="button" id="btnConsoleCollapse" class="btn ghost btn-tiny" aria-expanded="true">Hide</button>
+          <button type="button" id="btnClearLog" class="btn ghost btn-tiny">Clear</button>
+        </div>
+      </div>
+      <div id="log" class="console-log scroll-area" aria-live="polite"></div>
+    </footer>
+      </div>
+    </div>
+    <div id="tradeModal" class="trade-modal" hidden>
+      <div class="trade-modal-backdrop" id="tradeModalBackdrop"></div>
+      <div class="trade-modal-panel" role="dialog" aria-modal="true" aria-labelledby="tradeModalTitle">
+        <div class="trade-modal-head">
+          <div>
+            <h2 id="tradeModalTitle">Trade</h2>
+            <p class="muted" id="tradeModalMeta"></p>
+          </div>
+          <button type="button" class="btn ghost" id="btnTradeModalClose" aria-label="Close trade">Close</button>
+        </div>
+        <div id="tradeModalBody" class="trade-modal-body"></div>
+        <div class="trade-modal-actions" id="tradeModalActions"></div>
+      </div>
+    </div>
+    <div id="ownersModal" class="trade-modal" hidden>
+      <div class="trade-modal-backdrop" id="ownersModalBackdrop"></div>
+      <div class="trade-modal-panel" role="dialog" aria-modal="true" aria-labelledby="ownersModalTitle">
+        <div class="trade-modal-head">
+          <div>
+            <h2 id="ownersModalTitle">Card owners</h2>
+            <p class="muted" id="ownersModalMeta"></p>
+          </div>
+          <div class="trade-modal-head-actions">
+            <button type="button" class="btn primary" id="btnOwnersHunt" hidden>Hunt</button>
+            <button type="button" class="btn ghost" id="btnOwnersModalClose" aria-label="Close owners">Close</button>
+          </div>
+        </div>
+        <div id="ownersModalBody" class="trade-modal-body"></div>
+        <div class="trade-modal-actions" id="ownersModalActions"></div>
+      </div>
+    </div>
+    <div id="accountDialog" class="trade-modal" hidden>
+      <div class="trade-modal-backdrop" id="accountDialogBackdrop"></div>
+      <div class="trade-modal-panel account-dialog-panel" role="dialog" aria-modal="true" aria-labelledby="accountDialogTitle">
+        <div class="trade-modal-head">
+          <div>
+            <h2 id="accountDialogTitle">Account</h2>
+            <p class="muted" id="accountDialogMeta"></p>
+          </div>
+        </div>
+        <label class="field-label" for="accountDialogInput" id="accountDialogLabel">Label</label>
+        <input id="accountDialogInput" type="text" autocomplete="off" spellcheck="false" />
+        <div class="trade-modal-actions">
+          <button type="button" class="btn ghost" id="btnAccountDialogCancel">Cancel</button>
+          <button type="button" class="btn primary" id="btnAccountDialogConfirm">Save</button>
+        </div>
+      </div>
+    </div>
+    <script src="renderer.js"></script>
+  </body>
+</html>

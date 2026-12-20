@@ -1,0 +1,8 @@
+node_modules/
+dist/
+release/
+*.zip
+tokens.txt
+.env
+.DS_Store
+Thumbs.db
